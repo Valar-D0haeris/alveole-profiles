@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Checks each commit before it leaves this computer (docs/adr/0002-local-ci.md).
+set -euo pipefail
+root="$(git rev-parse --show-toplevel)"
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX # set by git for hooks; would mislead the checks
+while read -r _ sha _ _; do
+  [[ "$sha" =~ ^0+$ ]] || "$root/tools/ci.sh" --publish "$sha" </dev/null
+done
