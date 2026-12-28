@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Alvéole</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+<body>
+<header>
+  <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+    <path class="c1" d="M17 2 32 10.500v17.500L17 36.500 2 28V10.500z"/><path class="c2" d="M47 2 62 10.500V28l-15 8.500L32 28V10.500z"/><path class="c3" d="m32 28 15 8.500v17L32 62l-15-8.500v-17z"/>
+  </svg>
+  <div><h1>Alvéole</h1><p data-t="tagline"></p></div>
+  <nav>
+    <button id="undo" class="quiet" data-t="undo"></button>
+    <button id="sync" data-t="sync" data-hint="syncHint"></button>
+    <button id="new" class="main" data-t="new"></button>
+  </nav>
+</header>
+<main>
+  <section id="links" class="notice" hidden><p data-t="links"></p><button id="links-go" data-t="linksGo"></button></section>
+  <ul id="list"></ul>
+  <p id="empty" hidden data-t="empty"></p>
+  <details id="about"><summary data-t="about"></summary><ul><li data-t="about1"></li><li data-t="about2"></li><li data-t="about3"></li><li data-t="about4"></li></ul></details>
+</main>
+<footer id="claude"></footer>
+
+<dialog id="editor"><form method="dialog">
+  <h2></h2>
+  <label><span data-t="name"></span><input name="name" maxlength="60" required autocomplete="off"></label>
+  <label><span data-t="note"></span><input name="note" maxlength="200" autocomplete="off"></label>
+  <div class="pair">
+    <fieldset><legend data-t="color"></legend><div id="colors"></div></fieldset>
+    <fieldset><legend data-t="icon"></legend>
+      <label class="line"><input type="radio" name="icon" value="initials"><span data-t="iconInitials"></span></label>
+      <label class="line"><input type="radio" name="icon" value="picture"><span data-t="iconPicture"></span></label>
+      <input type="file" name="picture" accept="image/png,image/jpeg,image/gif">
+    </fieldset>
+  </div>
+  <fieldset><legend data-t="projects"></legend><p id="projects-hint" class="hint"></p><div id="projects"></div></fieldset>
+  <fieldset><legend data-t="shortcuts"></legend>
+    <label class="line"><input type="checkbox" name="desktop"><span data-t="onDesktop"></span></label>
+    <label class="line"><input type="checkbox" name="menu"><span data-t="inMenu"></span></label>
+  </fieldset>
+  <label><span data-t="workDir"></span><input name="workdir" autocomplete="off" spellcheck="false"></label>
+  <p class="problem" role="alert"></p>
+  <div class="actions"><button id="remove" type="button" class="danger" data-t="delete"></button><button type="button" class="cancel" data-t="cancel"></button><button class="main" type="submit"></button></div>
+</form></dialog>
+
+<dialog id="ask"><h2></h2><p></p><div class="actions"><button class="cancel" data-t="cancel"></button><button class="main"></button></div></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
